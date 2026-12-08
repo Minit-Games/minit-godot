@@ -113,11 +113,8 @@ Safe to call from anywhere.
 - **`report_result`** wraps `user_data` into `{ value: "<string>" }` on the wire
   to match `UserDataPatchSchema` in `@minit/shared/zod`. Games pass a bare
   string; the wrapping is an SDK-internal detail.
-- **`track(key, props)`** records a gameplay event: `key` is a non-empty String
-  not starting with `minit.`; `props` values must be bools, finite numbers or
-  Strings — any other value drops the whole event. See the
-  [SDK's event tracking rules](https://github.com/Minit-Games/minit-sdk#event-tracking)
-  for the budget. Outside the Minit app it only logs.
+- **`track(type, props)`** records a gameplay event with a type and optional
+  properties; see the SDK's [Event tracking](https://github.com/Minit-Games/minit-sdk#event-tracking) for the size limit.
 - **`get_config_value`** returns `default` when the key is absent; the reserved
   key `"userData"` always returns `default` so it never bleeds into config.
   Declare the game's config keys in your build's `meta.json` `config` array —
